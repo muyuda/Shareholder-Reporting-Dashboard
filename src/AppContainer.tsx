@@ -35,10 +35,14 @@ const AppContainer: React.FC = () => {
   const handleLogin = async (username: string, password: string) => {
     try {
       const response = await api.auth.login(username, password);
-      // Assuming response contains { user: { username: string, ... }, token: string }
-      // Adjust based on actual backend response structure
-      const usernameDisplay = response.user?.username || username;
-      localStorage.setItem('token', response.token);
+      // Based on Postman collection, token is in response.data.token
+      const token = response.data?.token || response.token;
+      const userData = response.data?.user || response.user;
+      const usernameDisplay = userData?.fullName || userData?.username || username;
+      
+      if (!token) throw new Error('No token received from server');
+
+      localStorage.setItem('token', token);
       localStorage.setItem('user', usernameDisplay);
       setUser(usernameDisplay);
       await fetchSubmissions();

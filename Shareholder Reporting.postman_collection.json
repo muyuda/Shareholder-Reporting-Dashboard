@@ -1,0 +1,654 @@
+{
+	"info": {
+		"_postman_id": "12485b9a-bdc7-4fc5-a9f2-ba87334e4e16",
+		"name": "Shareholder Reporting",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "30692045"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const response = pm.response.json();",
+									"",
+									"const token = response.data.token;",
+									"",
+									"pm.environment.set(\"shareholderReportingToken\", token)"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"admin@admin.com\",\n    \"password\": \"ShareholderReporting123!@#\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{shareholderHost}}api/auth/login",
+							"host": [
+								"{{shareholderHost}}api"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						},
+						"description": "Generated from cURL: curl -X POST http://localhost:8080/api/auth/login \\\n    -H \"Content-Type: application/json\" \\\n    -d '{\"email\": \"admin@example.com\", \"password\": \"secret123\"}'"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Entity",
+			"item": [
+				{
+					"name": "Get All Entities",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{shareholderHost}}api/entities",
+							"host": [
+								"{{shareholderHost}}api"
+							],
+							"path": [
+								"entities"
+							]
+						},
+						"description": "Generated from cURL: curl -X GET http://localhost:8080/api/entities"
+					},
+					"response": []
+				},
+				{
+					"name": "Get One Entity",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/entities/GHE",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"entities",
+								"GHE"
+							]
+						},
+						"description": "Generated from cURL: curl -X GET http://localhost:8080/api/entities/GHE"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Entity",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer <ADMIN_TOKEN>",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"id\": \"GHES\",\n    \"name\": \"PT Global Hidro Energi Subhuman\",\n    \"type\": \"PLTA\",\n    \"form_schema\": {\n        \"revenue\": {\n            \"type\": \"number\",\n            \"label\": \"Revenue\"\n        }\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/entities",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"entities"
+							]
+						},
+						"description": "Generated from cURL:   curl -X POST http://localhost:8080/api/entities \\\n    -H \"Content-Type: application/json\" \\\n    -H \"Authorization: Bearer <ADMIN_TOKEN>\" \\\n    -d '{\"id\": \"GHE\", \"name\": \"PT Global Hidro Energi\", \"type\": \"PLTA\", \"form_schema\": {\"revenue\": {\"type\": \"number\", \"label\": \"Revenue\"}}}'"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Entity",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer <ADMIN_TOKEN>",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"PT Global Hidro Energi\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/entities/GHE",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"entities",
+								"GHE"
+							]
+						},
+						"description": "Generated from cURL:   curl -X POST http://localhost:8080/api/entities \\\n    -H \"Content-Type: application/json\" \\\n    -H \"Authorization: Bearer <ADMIN_TOKEN>\" \\\n    -d '{\"id\": \"GHE\", \"name\": \"PT Global Hidro Energi\", \"type\": \"PLTA\", \"form_schema\": {\"revenue\": {\"type\": \"number\", \"label\": \"Revenue\"}}}'"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Entity",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"disabled": true
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer <ADMIN_TOKEN>",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8080/api/entities/GHES",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"entities",
+								"GHES"
+							]
+						},
+						"description": "Generated from cURL:   curl -X POST http://localhost:8080/api/entities \\\n    -H \"Content-Type: application/json\" \\\n    -H \"Authorization: Bearer <ADMIN_TOKEN>\" \\\n    -d '{\"id\": \"GHE\", \"name\": \"PT Global Hidro Energi\", \"type\": \"PLTA\", \"form_schema\": {\"revenue\": {\"type\": \"number\", \"label\": \"Revenue\"}}}'"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "Get All Users",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/users",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"users"
+							]
+						},
+						"description": "Generated from cURL: curl -X GET http://localhost:8080/api/users"
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Users by Entity",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/users/entity/GSK",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"users",
+								"entity",
+								"GSK"
+							]
+						},
+						"description": "Generated from cURL: curl -X GET http://localhost:8080/api/users"
+					},
+					"response": []
+				},
+				{
+					"name": "Get User by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/users/zcapxZLMgEesnW8YHHSM",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"users",
+								"zcapxZLMgEesnW8YHHSM"
+							]
+						},
+						"description": "Generated from cURL: curl -X GET http://localhost:8080/api/users/<user_id>"
+					},
+					"response": []
+				},
+				{
+					"name": "Create One User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer <token>"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n      \"email\": \"staff@example.com\",\n      \"password\": \"password123\",\n      \"role\": \"staff\",\n      \"entity_id\": \"GSK\"\n    }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/users",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"users"
+							]
+						},
+						"description": "Generated from cURL: curl -X POST http://localhost:8080/api/users \\\n    -H \"Authorization: Bearer <token>\" \\\n    -H \"Content-Type: application/json\" \\\n    -d '{\n      \"email\": \"staff@example.com\",\n      \"password\": \"password123\",\n      \"role\": \"staff\",\n      \"entity_id\": \"GHE\"\n    }'"
+					},
+					"response": []
+				},
+				{
+					"name": "Update One User",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n      \"email\": \"updated@example.com\",\n      \"role\": \"staff\",\n      \"entity_id\": \"GSK\"\n    }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/users/WqJzzmlb2qsoPo0qVUts",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"users",
+								"WqJzzmlb2qsoPo0qVUts"
+							]
+						},
+						"description": "Generated from cURL: curl -X PUT http://localhost:8080/api/users/<user_id> \\\n    -H \"Content-Type: application/json\" \\\n    -d '{\n      \"email\": \"updated@example.com\",\n      \"role\": \"staff\",\n      \"entity_id\": \"GKE\"\n    }'"
+					},
+					"response": []
+				},
+				{
+					"name": "Update One User (Only Password)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"password\": \"123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/users/WqJzzmlb2qsoPo0qVUts",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"users",
+								"WqJzzmlb2qsoPo0qVUts"
+							]
+						},
+						"description": "Generated from cURL: curl -X PUT http://localhost:8080/api/users/<user_id> \\\n    -H \"Content-Type: application/json\" \\\n    -d '{\n      \"password\": \"newpassword123\"\n    }"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete One User",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/users/WqJzzmlb2qsoPo0qVUts",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"users",
+								"WqJzzmlb2qsoPo0qVUts"
+							]
+						},
+						"description": "Generated from cURL: curl -X GET http://localhost:8080/api/users/<user_id>"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Submissions",
+			"item": [
+				{
+					"name": "Get All Submissions",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/submissions",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"submissions"
+							]
+						},
+						"description": "Generated from cURL: curl -X GET http://localhost:8080/api/submissions"
+					},
+					"response": []
+				},
+				{
+					"name": "Get One Submission",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/submissions/GHE_2025-01",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"submissions",
+								"GHE_2025-01"
+							]
+						},
+						"description": "Generated from cURL: curl -X GET http://localhost:8080/api/submissions"
+					},
+					"response": []
+				},
+				{
+					"name": "Create One Submission",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n      \"entity_id\": \"GHE\",\n      \"month\": \"2025-02\",\n      \"data\": {\n        \"revenue\": 1000000,\n        \"expenses\": 500000\n      }\n    }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/submissions",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"submissions"
+							]
+						},
+						"description": "Generated from cURL: curl -X POST http://localhost:8080/api/submissions \\\n    -H \"Content-Type: application/json\" \\\n    -d '{\n      \"entity_id\": \"GHE\",\n      \"month\": \"2025-01\",\n      \"data\": {\n        \"revenue\": 1000000,\n        \"expenses\": 500000\n      }\n    }'"
+					},
+					"response": []
+				},
+				{
+					"name": "Update One Submission",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n      \"data\": {\n        \"revenue\": 1400000,\n        \"expenses\": 800000\n      }\n    }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/submissions/GHE_2025-01",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"submissions",
+								"GHE_2025-01"
+							]
+						},
+						"description": "Generated from cURL:  curl -X PUT http://localhost:8080/api/submissions/GHE_2025-01 \\\n    -H \"Content-Type: application/json\" \\\n    -d '{\n      \"data\": {\n        \"revenue\": 1200000,\n        \"expenses\": 600000\n      }\n    }'"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete One Submission",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/submissions/GHE_2025-02",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"submissions",
+								"GHE_2025-02"
+							]
+						},
+						"description": "Generated from cURL: curl -X GET http://localhost:8080/api/submissions"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Submission History",
+			"item": [
+				{
+					"name": "Get Submission History by Submission",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/submissions/GHE_2025-01/history",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"submissions",
+								"GHE_2025-01",
+								"history"
+							]
+						},
+						"description": "Generated from cURL: curl -X GET http://localhost:8080/api/submissions/GHE_2025-01/history"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Submission History Detail",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/submission-histories/IsauqtogHf4egCrlt9K3",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"submission-histories",
+								"IsauqtogHf4egCrlt9K3"
+							]
+						},
+						"description": "Generated from cURL: curl -X GET http://localhost:8080/api/submissions/GHE_2025-01/history"
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{shareholderReportingToken}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}

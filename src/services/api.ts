@@ -24,11 +24,11 @@ const handleResponse = async (response: Response) => {
 
 export const api = {
   auth: {
-    login: async (username: string, password: string) => {
+    login: async (email: string, password: string) => {
       const response = await fetch(`${BASE_URL}/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password }),
+        body: JSON.stringify({ email, password }),
       });
       return handleResponse(response);
     },
@@ -42,29 +42,47 @@ export const api = {
       const response = await fetch(`${BASE_URL}/submissions`, {
         headers: getHeaders(),
       });
-      return handleResponse(response);
+      const result = await handleResponse(response);
+      const data = result.data || result;
+      return data.map((s: any) => ({
+        ...s,
+        companyId: s.entity_id || s.companyId
+      }));
     },
     get: async (id: string) => {
       const response = await fetch(`${BASE_URL}/submissions/${id}`, {
         headers: getHeaders(),
       });
-      return handleResponse(response);
+      const result = await handleResponse(response);
+      const s = result.data || result;
+      return {
+        ...s,
+        companyId: s.entity_id || s.companyId
+      };
     },
     create: async (data: any) => {
+      // Backend expects entity_id
+      const payload = {
+        entity_id: data.companyId,
+        month: data.month,
+        data: data.data || {}
+      };
       const response = await fetch(`${BASE_URL}/submissions`, {
         method: 'POST',
         headers: getHeaders(),
-        body: JSON.stringify(data),
+        body: JSON.stringify(payload),
       });
-      return handleResponse(response);
+      const result = await handleResponse(response);
+      return result.data || result;
     },
     update: async (id: string, data: any) => {
       const response = await fetch(`${BASE_URL}/submissions/${id}`, {
         method: 'PUT',
         headers: getHeaders(),
-        body: JSON.stringify(data),
+        body: JSON.stringify({ data: data.data }),
       });
-      return handleResponse(response);
+      const result = await handleResponse(response);
+      return result.data || result;
     },
     delete: async (id: string) => {
       const response = await fetch(`${BASE_URL}/submissions/${id}`, {
@@ -79,7 +97,8 @@ export const api = {
       const response = await fetch(`${BASE_URL}/users`, {
         headers: getHeaders(),
       });
-      return handleResponse(response);
+      const result = await handleResponse(response);
+      return result.data || result;
     },
   },
 };

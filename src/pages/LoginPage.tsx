@@ -33,13 +33,13 @@ const LoginPage: React.FC<{ onLogin: (u: string, p: string) => Promise<void> }> 
         </div>
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label className="block text-sm font-semibold text-slate-700 mb-2">Username</label>
+            <label className="block text-sm font-semibold text-slate-700 mb-2">Email Address</label>
             <input
-              type="text"
+              type="email"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-[#74C4E9] focus:border-transparent transition-all outline-none font-medium"
-              placeholder="Enter username"
+              placeholder="Enter your email"
               disabled={loading}
             />
           </div>
