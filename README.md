@@ -1,20 +1,78 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Shareholder Reporting Dashboard
 
-# Run and deploy your AI Studio app
+React frontend for shareholder reporting system. Admin manages entities/users, staff submits monthly data via dynamic forms.
 
-This contains everything you need to run your app locally.
+## Tech Stack
 
-View your app in AI Studio: https://ai.studio/apps/drive/1H_pDhiqNZPp_6ivx4bCFRQBMKR6CuWoO
+- React 18 + TypeScript
+- Vite (build tool)
+- TanStack Query (server state management)
+- Tailwind CSS (styling)
+- Axios (HTTP client)
 
-## Run Locally
+## Prerequisites
 
-**Prerequisites:**  Node.js
+- Node.js 18+
+- Backend API running (default: http://localhost:8080)
 
+## Getting Started
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+1. Clone the repository
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Create environment file:
+   ```bash
+   cp .env.example .env
+   ```
+
+4. Configure environment variables in `.env`:
+   ```
+   VITE_API_URL=http://localhost:8080/api
+   ```
+
+5. Start development server:
+   ```bash
+   npm run dev
+   ```
+
+   App runs at http://localhost:3000
+
+## Environment Variables
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `VITE_API_URL` | Backend API base URL | `http://localhost:8080/api` |
+
+## Available Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server |
+| `npm run build` | Build for production |
+| `npm run preview` | Preview production build |
+| `npm run lint` | Run ESLint |
+
+## Project Structure
+
+```
+src/
+  components/   # Reusable UI components
+  pages/        # Route pages
+  contexts/     # React contexts
+  services/     # API client
+  hooks/        # TanStack Query hooks
+  types.ts      # TypeScript types
+  constants.ts  # Static data
+```
+
+## Deployment
+
+### Netlify
+The `public/_redirects` file is configured for SPA routing.
+
+### Vercel
+The `vercel.json` file is configured for SPA routing.

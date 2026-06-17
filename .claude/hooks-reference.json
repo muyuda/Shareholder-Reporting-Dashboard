@@ -1,0 +1,23 @@
+{
+  "// Available hook types": "Reference for different hook configurations",
+
+  "user-prompt-submit-hook": {
+    "command": "./.claude/validate-framework.sh",
+    "description": "Runs before every user prompt submission"
+  },
+
+  "tool-use-hook": {
+    "command": "echo '⚡ Tool execution - following CLAUDE.md guidelines'",
+    "description": "Runs before any tool execution"
+  },
+
+  "file-edit-hook": {
+    "command": "echo '📝 File edit - applying CLAUDE.md patterns'",
+    "description": "Runs before file edits"
+  },
+
+  "git-commit-hook": {
+    "command": "echo '📤 Git commit - ensuring CLAUDE.md compliance'",
+    "description": "Runs before git commits"
+  }
+}

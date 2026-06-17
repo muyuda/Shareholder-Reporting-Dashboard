@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { HashRouter } from 'react-router-dom';
+import { BrowserRouter } from 'react-router-dom';
 import AppRouter from './Router';
 import LoginPage from './pages/LoginPage';
 import { Submission } from './types';
@@ -291,16 +291,16 @@ const AppContainer: React.FC = () => {
   }
 
   return (
-    <HashRouter>
-      <AppRouter 
-        user={user} 
-        submissions={submissions} 
-        handleLogout={handleLogout} 
-        handleDelete={handleDelete} 
-        handleAdd={handleAdd} 
-        handleSave={handleSave} 
+    <BrowserRouter>
+      <AppRouter
+        user={user}
+        submissions={submissions}
+        handleLogout={handleLogout}
+        handleDelete={handleDelete}
+        handleAdd={handleAdd}
+        handleSave={handleSave}
       />
-    </HashRouter>
+    </BrowserRouter>
   );
 };
 

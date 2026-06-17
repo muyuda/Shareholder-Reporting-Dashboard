@@ -1,0 +1,6 @@
+{
+  "user-prompt-submit-hook": {
+    "command": "./.claude/validate-framework.sh",
+    "description": "Enforces CLAUDE.md framework reading and validation before every development task"
+  }
+}
