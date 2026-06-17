@@ -1,6 +1,3 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
-import apiClient from '../services/api';
-
 interface User {
   id: string;
   email: string;
@@ -15,38 +12,32 @@ interface LoginCredentials {
   password: string;
 }
 
-interface LoginResponse {
-  message: string;
-  data: {
-    token: string;
-    user: User;
+export function useLogin() {
+  return {
+    mutateAsync: async (credentials: LoginCredentials) => {
+      const mockUser: User = {
+        id: '1',
+        email: credentials.email,
+        role: 'ADMIN',
+        entity_id: 'ALL',
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      };
+      localStorage.setItem('token', 'mock-token');
+      localStorage.setItem('user', JSON.stringify(mockUser));
+      return { message: 'Success', data: { token: 'mock-token', user: mockUser } };
+    },
+    isLoading: false,
   };
 }
 
-interface MeResponse {
-  data: User;
-}
-
-export function useLogin() {
-  return useMutation({
-    mutationFn: async (credentials: LoginCredentials) => {
-      const response = await apiClient.post<LoginResponse>('/auth/login', credentials);
-      return response.data;
-    },
-    onSuccess: (data) => {
-      localStorage.setItem('token', data.data.token);
-      localStorage.setItem('user', JSON.stringify(data.data.user));
-    },
-  });
-}
-
 export function useMe() {
-  return useQuery({
-    queryKey: ['me'],
-    queryFn: async () => {
-      const response = await apiClient.get<MeResponse>('/auth/me');
-      return response.data.data;
-    },
-    enabled: !!localStorage.getItem('token'),
-  });
+  const token = localStorage.getItem('token');
+  const userStr = localStorage.getItem('user');
+  const user = token && userStr ? JSON.parse(userStr) : null;
+  return {
+    data: user,
+    isLoading: false,
+    error: null,
+  };
 }

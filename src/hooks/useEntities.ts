@@ -1,6 +1,5 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import apiClient from '../services/api';
 import { SectionDefinition } from '../types';
+import { COMPANY_SCHEMAS } from '../constants';
 
 export interface Entity {
   id: string;
@@ -10,14 +9,6 @@ export interface Entity {
   form_schema: SectionDefinition[];
   created_at: string;
   updated_at: string;
-}
-
-interface EntityResponse {
-  data: Entity;
-}
-
-interface EntitiesResponse {
-  data: Entity[];
 }
 
 interface CreateEntityData {
@@ -34,67 +25,61 @@ interface UpdateEntityData {
   form_schema?: SectionDefinition[];
 }
 
+const mockEntities: Entity[] = COMPANY_SCHEMAS.map(company => ({
+  id: company.id,
+  name: company.name,
+  type: company.description,
+  uuid: `mock-uuid-${company.id}`,
+  form_schema: company.sections,
+  created_at: new Date('2026-01-01').toISOString(),
+  updated_at: new Date('2026-01-01').toISOString(),
+}));
+
 // GET /api/entities
 export function useEntities() {
-  return useQuery({
-    queryKey: ['entities'],
-    queryFn: async () => {
-      const response = await apiClient.get<EntitiesResponse>('/entities');
-      return response.data.data;
-    },
-  });
+  return {
+    data: mockEntities,
+    isLoading: false,
+    error: null,
+  };
 }
 
 // GET /api/entities/:id
 export function useEntity(id: string) {
-  return useQuery({
-    queryKey: ['entities', id],
-    queryFn: async () => {
-      const response = await apiClient.get<EntityResponse>(`/entities/${id}`);
-      return response.data.data;
-    },
-    enabled: !!id,
-  });
+  const entity = mockEntities.find(e => e.id === id);
+  return {
+    data: entity,
+    isLoading: false,
+    error: null,
+  };
 }
 
 // POST /api/entities
 export function useCreateEntity() {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: async (data: CreateEntityData) => {
-      const response = await apiClient.post<EntityResponse>('/entities', data);
-      return response.data.data;
+  return {
+    mutateAsync: async (data: CreateEntityData) => {
+      return data;
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['entities'] });
-    },
-  });
+    isLoading: false,
+  };
 }
 
 // PUT /api/entities/:id
 export function useUpdateEntity() {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: async ({ id, ...data }: UpdateEntityData) => {
-      const response = await apiClient.put<EntityResponse>(`/entities/${id}`, data);
-      return response.data.data;
+  return {
+    mutateAsync: async (data: UpdateEntityData) => {
+      return data;
     },
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({ queryKey: ['entities'] });
-      queryClient.invalidateQueries({ queryKey: ['entities', variables.id] });
-    },
-  });
+    isLoading: false,
+  };
 }
 
 // DELETE /api/entities/:id
 export function useDeleteEntity() {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: async (id: string) => {
-      await apiClient.delete(`/entities/${id}`);
+  return {
+    mutateAsync: async (_id: string) => {
+      return;
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['entities'] });
-    },
-  });
+    isLoading: false,
+  };
 }
