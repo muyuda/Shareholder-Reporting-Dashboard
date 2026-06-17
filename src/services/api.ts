@@ -11,9 +11,8 @@ const getHeaders = () => {
 const handleResponse = async (response: Response) => {
   if (!response.ok) {
     if (response.status === 401) {
-      localStorage.removeItem('token');
-      localStorage.removeItem('user');
-      window.location.reload();
+      // Jangan hapus token/user atau reload halaman secara otomatis agar tidak terjadi looping ke halaman login.
+      console.warn('Unauthorized API call bypassed.');
       throw new Error('Session expired');
     }
     const error = await response.json().catch(() => ({ message: 'An error occurred' }));

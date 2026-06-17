@@ -19,6 +19,7 @@ const AppRouter = ({ user, submissions, handleLogout, handleDelete, handleAdd, h
     return (
         <Layout user={user} onLogout={handleLogout}>
             <Routes>
+                <Route path="/" element={<Navigate to="/dashboard" replace />} />
                 <Route path="/dashboard" element={
                     <Dashboard
                         submissions={submissions}

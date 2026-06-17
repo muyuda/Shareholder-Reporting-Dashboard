@@ -1,26 +1,19 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Plus, ShieldCheck } from 'lucide-react';
 import { COMPANY_SCHEMAS } from '../constants';
 import { User } from '../types';
-import { api } from '../services/api';
+
+const mockUsers: User[] = [
+  { id: '1', username: 'admin', fullName: 'Administrator', role: 'ADMIN', companyId: 'ALL' },
+  { id: '2', username: 'johan', fullName: 'Johan Wijaya', role: 'PIC', companyId: 'JTI' },
+  { id: '3', username: 'sarah', fullName: 'Sarah Amelia', role: 'PIC', companyId: 'KHL' },
+  { id: '4', username: 'budi', fullName: 'Budi Santoso', role: 'PIC', companyId: 'SLD' },
+  { id: '5', username: 'eko', fullName: 'Eko Prasetyo', role: 'PIC', companyId: 'GHE' },
+];
 
 const UserListPage: React.FC = () => {
-  const [users, setUsers] = useState<User[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchUsers = async () => {
-      try {
-        const data = await api.users.list();
-        setUsers(data);
-      } catch (err) {
-        console.error('Failed to fetch users', err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchUsers();
-  }, []);
+  const [users] = useState<User[]>(mockUsers);
+  const loading = false;
 
   if (loading) return <div className="p-8 text-center text-slate-500">Loading users...</div>;
 

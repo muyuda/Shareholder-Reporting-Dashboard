@@ -22,8 +22,11 @@ const Dashboard: React.FC<DashboardProps> = ({ submissions, onDelete, onAdd }) =
   const [addError, setAddError] = useState('');
 
   const filteredSubmissions = submissions.filter(s => {
-    const matchesSearch = s.companyId.toLowerCase().includes(searchTerm.toLowerCase()) || 
-      s.month.includes(searchTerm);
+    const companyName = COMPANY_SCHEMAS.find(c => c.id === s.companyId)?.name || s.companyId;
+    const matchesSearch = 
+      companyName.toLowerCase().includes(searchTerm.toLowerCase()) || 
+      s.companyId.toLowerCase().includes(searchTerm.toLowerCase()) || 
+      s.month.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCompany = selectedCompany === 'ALL' || s.companyId === selectedCompany;
     const matchesMonth = selectedMonth === 'ALL' || s.month === selectedMonth;
     return matchesSearch && matchesCompany && matchesMonth;

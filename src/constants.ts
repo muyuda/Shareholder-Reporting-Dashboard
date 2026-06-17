@@ -120,6 +120,24 @@ const snkSections: SectionDefinition[] = [
 
 export const COMPANY_SCHEMAS: CompanySchema[] = [
   {
+    id: 'JTI',
+    name: 'PT Jagad Teknologi Informasi',
+    description: 'IT & Digital Solutions',
+    sections: hydroSections
+  },
+  {
+    id: 'KHL',
+    name: 'Khaya Landmark',
+    description: 'Property & Infrastructure',
+    sections: hydroSections
+  },
+  {
+    id: 'SLD',
+    name: 'Solidaridad',
+    description: 'Social Enterprise & Agriculture',
+    sections: hydroSections
+  },
+  {
     id: 'GHE',
     name: 'PT Global Hidro Energi',
     description: 'PLTA – Operating Asset',
@@ -730,4 +748,5 @@ export const MONTHS = [
   '2024-01', '2024-02', '2024-03', '2024-04', '2024-05', '2024-06',
   '2024-07', '2024-08', '2024-09', '2024-10', '2024-11', '2024-12',
   '2025-01', '2025-02', '2025-03', '2025-04', '2025-05', '2025-06',
+  '2026-03', '2026-04', '2026-05', '2026-06',
 ];
